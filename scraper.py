@@ -150,9 +150,13 @@ def crawl_catalog():
             url = f"{BASE}/channel/{cat}/" + ("" if page == 1 else f"page/{page}/")
             st, h = fetch(url, timeout=20)
             if st != 200 or not h:
+                if page == 1:
+                    print(f"  category {cat}: HTTP {st} (fetch failed)", flush=True)
                 break
             arts = re.findall(r'<article[^>]*id="post-(\d+)"[^>]*>(.*?)</article>', h, re.S)
             if not arts:
+                if page == 1:
+                    print(f"  category {cat}: HTTP 200 but no articles (len {len(h)})", flush=True)
                 break
             new_cat = 0
             on_page = []
@@ -681,13 +685,20 @@ def main():
     if only:
         catalog = [c for c in catalog if any(x in c["cats"] for x in only)]
     print(f"   catalogued {len(catalog)} channels", flush=True)
+    if full and len(catalog) < 400:
+        print("FATAL: catalog too small (source unreachable or blocked); keeping previous feed untouched", flush=True)
+        sys.exit(2)
 
     print("2) resolve embeds", flush=True)
     with cf.ThreadPoolExecutor(max_workers=4) as ex:
         embeds = list(ex.map(resolve_one, catalog))
     for ch, e in zip(catalog, embeds):
         ch["embed"] = e
-    print(f"   embeds {sum(1 for c in catalog if c.get('embed'))}/{len(catalog)}", flush=True)
+    resolved = sum(1 for c in catalog if c.get("embed"))
+    print(f"   embeds {resolved}/{len(catalog)}", flush=True)
+    if full and resolved < 0.3 * len(catalog):
+        print("FATAL: embed resolution failed for most channels; keeping previous feed untouched", flush=True)
+        sys.exit(2)
 
     print("3) extract streams", flush=True)
     with cf.ThreadPoolExecutor(max_workers=4) as ex:
