@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b1220">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>MaddyTV</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">M</div>
+      <div class="brand-text">
+        <h1>MaddyTV</h1>
+        <p id="subtitle" class="sub">Loading channels…</p>
+      </div>
+    </div>
+    <button id="reloadBtn" class="icon-btn" type="button" aria-label="Reload feed" title="Reload feed">&#x21bb;</button>
+  </header>
+
+  <div class="searchbar">
+    <input id="search" type="search" placeholder="Search channels…" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  </div>
+
+  <nav id="chips" class="chips" aria-label="Categories"></nav>
+
+  <div id="loadError" class="load-error hidden">
+    <p id="loadErrorMsg"></p>
+    <button id="loadRetryBtn" type="button">Try again</button>
+  </div>
+
+  <main id="list" class="grid" aria-live="polite"></main>
+  <div id="empty" class="empty hidden">No channels here yet.</div>
+  <footer id="foot" class="foot"></footer>
+
+  <!-- Player overlay -->
+  <section id="player" class="player hidden" aria-label="Player">
+    <div id="videoWrap" class="video-wrap">
+      <video id="video" playsinline controls preload="auto"></video>
+      <button id="backBtn" class="overlay-btn left" type="button" aria-label="Back">&#x2190;</button>
+      <button id="fsBtn" class="overlay-btn right" type="button" aria-label="Fullscreen">&#x26f6;</button>
+      <div id="spinner" class="spinner hidden"><div class="ring"></div></div>
+    </div>
+
+    <div class="np">
+      <div id="npThumb" class="thumb small"></div>
+      <div class="np-text">
+        <h2 id="npName"></h2>
+        <p id="npEpg"></p>
+      </div>
+      <button id="npFav" class="fav np-fav" type="button" aria-label="Favorite">&#x2606;</button>
+    </div>
+
+    <div id="playerError" class="err hidden">
+      <p id="playerErrorMsg"></p>
+      <button id="retryBtn" type="button">Retry</button>
+    </div>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>
