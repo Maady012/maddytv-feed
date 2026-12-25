@@ -1,8 +1,9 @@
 name: Refresh feed
 
 on:
-  schedule:
-    - cron: "17 */3 * * *"
+  # Scheduled runs disabled: the channel directory redirects non-India IPs
+  # (including GitHub runners) to a blocked domain. Refreshes run from the
+  # phone via Termux instead; this workflow stays manual-only for testing.
   workflow_dispatch:
 
 permissions:
