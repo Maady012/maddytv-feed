@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+*.m3u
+epg.xml
+*.log
+debug/
