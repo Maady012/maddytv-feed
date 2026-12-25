@@ -1,0 +1,21 @@
+name: diag
+on:
+  workflow_dispatch:
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check source page
+        run: |
+          UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+          curl -sS --max-time 25 -A "$UA" -H "Accept: text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8" -H "Accept-Language: en-US,en;q=0.9" -D h.txt -o page.html -w "http=%{http_code} size=%{size_download} ip=%{remote_ip}\n" "https://bhoomtv.me/channel/tamil/" || true
+          head -12 h.txt || true
+          echo "== title =="
+          grep -o '<title>[^<]*' page.html | head -2 || true
+          echo "== counts =="
+          echo "articles=$(grep -o '<article' page.html | wc -l) live=$(grep -o '/live/' page.html | wc -l)"
+          echo "== first 500 =="
+          head -c 500 page.html | tr '\n' ' '; echo
+          echo "== sample hrefs =="
+          grep -o 'href="[^"]*"' page.html | head -8 || true
